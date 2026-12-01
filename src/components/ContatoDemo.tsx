@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { DEMO_MODE } from "@/lib/demo-mode";
-import { linkWhatsApp, SITE_ORLA, WHATSAPP_EXIBICAO } from "@/lib/contato";
+import { linkWhatsApp, SITE_ORLA } from "@/lib/contato";
 
 const ESPERA_MS = 2 * 60 * 1000; // 2 minutos no site
 const CHAVE_INICIO = "dmr_demo_inicio";
@@ -78,18 +78,18 @@ export function RodapeContato() {
   if (!DEMO_MODE) return null;
   return (
     <footer className="mt-8 border-t border-border px-4 py-4 text-sm text-muted-foreground">
-      Se você quer um sistema assim para sua rotina,{" "}
+      Se você quer um sistema assim para sua rotina, clique para entrar em contato pelo{" "}
       <a
         href={linkWhatsApp()}
         target="_blank"
         rel="noopener noreferrer"
         className="font-medium text-primary underline underline-offset-2"
       >
-        clique para entrar em contato
+        WhatsApp
       </a>{" "}
-      pelo WhatsApp {WHATSAPP_EXIBICAO}. Sistema criado pela{" "}
-      <a href={SITE_ORLA} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-        Orla Studio
+      ou veja meu site clicando{" "}
+      <a href={SITE_ORLA} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">
+        aqui
       </a>
       .
     </footer>

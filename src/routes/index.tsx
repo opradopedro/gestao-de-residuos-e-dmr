@@ -10,7 +10,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, Scale, ClipboardList, FileSpreadsheet, Plus, ArrowRight, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { useMemo } from "react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -166,6 +165,7 @@ function QuickAction({ to, icon: Icon, label, tone }: { to: string; icon: any; l
 }
 
 function ChartCard({ title, data, color }: { title: string; data: { nome: string; kg: number }[]; color: string }) {
+  const max = Math.max(...data.map((d) => d.kg), 1);
   return (
     <Card className="overflow-hidden">
       <CardHeader><CardTitle className="text-base">{title}</CardTitle></CardHeader>
@@ -173,15 +173,19 @@ function ChartCard({ title, data, color }: { title: string; data: { nome: string
         {data.length === 0 ? (
           <div className="text-sm text-muted-foreground py-12 text-center">Sem dados no período.</div>
         ) : (
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart data={data} layout="vertical" margin={{ left: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.92 0.008 250)" />
-              <XAxis type="number" tickFormatter={(v) => `${(v / 1000).toFixed(1)}t`} />
-              <YAxis type="category" dataKey="nome" width={140} />
-              <Tooltip formatter={(v: any) => formatKg(Number(v))} />
-              <Bar dataKey="kg" fill={color} radius={[0, 4, 4, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <ol className="space-y-3">
+            {data.map((d) => (
+              <li key={d.nome}>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="font-medium text-foreground break-words min-w-0">{d.nome}</span>
+                  <span className="shrink-0 tabular-nums text-muted-foreground">{formatKg(d.kg)}</span>
+                </div>
+                <div className="mt-1 h-2.5 w-full rounded-full bg-muted">
+                  <div className="h-full rounded-full" style={{ width: `${Math.max(2, (d.kg / max) * 100)}%`, backgroundColor: color }} />
+                </div>
+              </li>
+            ))}
+          </ol>
         )}
       </CardContent>
     </Card>
