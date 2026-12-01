@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { ImportStatusBanner } from "@/components/ImportStatusBanner";
 import { HistoryDialog } from "@/components/HistoryDialog";
 import { DEMO_MODE } from "@/lib/demo-mode";
+import { PopupContato, RodapeContato } from "@/components/ContatoDemo";
 
 type NavItem = { to: string; label: string; icon: any; exact?: boolean; badge?: "risco" };
 const NAV: NavItem[] = [
@@ -246,7 +247,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <ImportStatusBanner />
         {children}
+        <RodapeContato />
       </main>
+      <PopupContato />
       <HistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} unidadeId={null} />
     </div>
   );
